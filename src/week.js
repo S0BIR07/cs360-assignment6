@@ -1,3 +1,5 @@
+import { MS_PER_HOUR, OVERDUE_HOURS } from "./policy.js";
+
 export function isOverdueFor(createdAt, nowText, status) {
   if (status === "done") {
     return false;
@@ -10,5 +12,5 @@ export function isOverdueFor(createdAt, nowText, status) {
     return false;
   }
 
-  return (b.getTime() - a.getTime()) / 3600000 >= 24;
+  return (b.getTime() - a.getTime()) / MS_PER_HOUR >= OVERDUE_HOURS;
 }
