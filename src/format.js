@@ -1,12 +1,15 @@
-export function hoursSince(createdAt, nowText) {
-  const then = new Date(createdAt);
-  const now = new Date(nowText);
+import { MS_PER_HOUR } from "./policy.js";
 
-  if (Number.isNaN(then.getTime()) || Number.isNaN(now.getTime())) {
+export function hoursSince(createdAt, nowText) {
+  const createdDate = new Date(createdAt);
+  const referenceDate = new Date(nowText);
+
+  if (Number.isNaN(createdDate.getTime()) || Number.isNaN(referenceDate.getTime())) {
     return Number.NaN;
   }
 
-  return Math.max(0, Math.floor((now.getTime() - then.getTime()) / 3600000));
+  const elapsedHours = (referenceDate.getTime() - createdDate.getTime()) / MS_PER_HOUR;
+  return Math.max(0, Math.floor(elapsedHours));
 }
 
 export function formatAge(hours) {
