@@ -1,14 +1,15 @@
 import { MS_PER_HOUR } from "./policy.js";
 
 export function hoursSince(createdAt, nowText) {
-  const then = new Date(createdAt);
-  const now = new Date(nowText);
+  const createdDate = new Date(createdAt);
+  const referenceDate = new Date(nowText);
 
-  if (Number.isNaN(then.getTime()) || Number.isNaN(now.getTime())) {
+  if (Number.isNaN(createdDate.getTime()) || Number.isNaN(referenceDate.getTime())) {
     return Number.NaN;
   }
 
-  return Math.max(0, Math.floor((now.getTime() - then.getTime()) / MS_PER_HOUR));
+  const elapsedHours = (referenceDate.getTime() - createdDate.getTime()) / MS_PER_HOUR;
+  return Math.max(0, Math.floor(elapsedHours));
 }
 
 export function formatAge(hours) {
